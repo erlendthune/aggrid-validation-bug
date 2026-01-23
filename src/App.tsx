@@ -82,6 +82,10 @@ export default function App() {
 
       <h2>Client-Side Grid (rowModelType=&quot;clientSide&quot;)</h2>
       <p>This grid should show validation error for missing RowSelectionModule, but doesn&apos;t.</p>
+      <div style={{ marginBottom: 10, padding: 10, backgroundColor: '#f8d7da', border: '1px solid #f5c6cb' }}>
+        <strong>⚠️ Notice:</strong> The checkboxes in front of the rows are missing because <code>RowSelectionModule</code> is not registered. 
+        Check the browser console - there is <strong>no error message</strong> warning about this!
+      </div>
       <div style={{ height: 200, width: 600, marginBottom: 30 }}>
         <AgGridReact
           ref={clientGridRef}

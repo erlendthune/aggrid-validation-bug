@@ -35,7 +35,9 @@ The example shows two grids:
 1. **Client-Side Grid** (`rowModelType="clientSide"`) - Uses standard `rowData` prop
 2. **Server-Side Grid** (`rowModelType="serverSide"`) - Uses a mock datasource
 
-Both have `rowSelection` enabled, but `RowSelectionModule` is not registered. Neither grid shows a validation error.
+Both have `rowSelection` enabled with `checkboxes: true`, but `RowSelectionModule` is not registered.
+
+**Notice:** The checkboxes in front of the rows are missing because `RowSelectionModule` is not registered. Check the browser console - there is **no error message** warning about this!
 
 ## Steps to Reproduce
 
