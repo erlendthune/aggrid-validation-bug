@@ -11,33 +11,42 @@ Then open http://localhost:5173 in your browser.
 
 ## Bug Summary
 
-When `ServerSideRowModelModule` is registered, the `ValidationModule` fails to report error #200 for missing `RowSelectionModule`, even when:
-- `rowSelection` config is used
-- `getSelectedRows()` API is called
+When `ServerSideRowModelModule` is registered, the `ValidationModule` fails to report errors for missing `RowSelectionModule`, even on grids using `clientSide` row model.
+
+This is a common scenario in real-world applications that use **both** client-side and server-side grids:
+- `ClientSideRowModelModule` is registered for simple grids
+- `ServerSideRowModelModule` is registered for grids with large datasets
+- `RowSelectionModule` is accidentally omitted
+
+The validation error that should appear is suppressed because `ServerSideRowModelModule` includes its own selection handling.
 
 ## Expected Behavior
 
-`ValidationModule` should display:
-```
-AG Grid: error #200 Unable to use api.getSelectedRows as RowSelectionModule is not registered.
-```
+`ValidationModule` should display an error indicating that `RowSelectionModule` is not registered when `rowSelection` config is used on a client-side grid.
 
 ## Actual Behavior
 
-- **Without `ServerSideRowModelModule`**: Error #200 appears correctly ✅
-- **With `ServerSideRowModelModule`**: No error, `getSelectedRows()` silently returns `[]` ❌
+- **Without `ServerSideRowModelModule`**: Validation error appears correctly ✅
+- **With `ServerSideRowModelModule`**: No error on either grid ❌
+
+## Demo
+
+The example shows two grids:
+1. **Client-Side Grid** (`rowModelType="clientSide"`) - Uses standard `rowData` prop
+2. **Server-Side Grid** (`rowModelType="serverSide"`) - Uses a mock datasource
+
+Both have `rowSelection` enabled, but `RowSelectionModule` is not registered. Neither grid shows a validation error.
 
 ## Steps to Reproduce
 
 1. Clone this repo
 2. `npm install`
 3. `npm run dev`
-4. Click "Call getSelectedRows()" button
-5. Observe: No validation error, returns `[]`
+4. Open browser console - observe: No validation error for either grid
 
-6. Edit `src/App.tsx` and comment out `ServerSideRowModelModule` from the module registration
-7. Refresh the page
-8. Observe: Validation error #200 now appears correctly
+5. Edit `src/App.tsx` and comment out `ServerSideRowModelModule` from the module registration
+6. Refresh the page
+7. Observe: Validation error now appears correctly for the client-side grid
 
 ## Environment
 
@@ -48,11 +57,11 @@ AG Grid: error #200 Unable to use api.getSelectedRows as RowSelectionModule is n
 ## Impact
 
 This bug can cause silent failures in applications that:
-- Use `ServerSideRowModelModule` for server-side data
+- Use both `ClientSideRowModelModule` and `ServerSideRowModelModule` (common in real projects)
 - Accidentally omit `RowSelectionModule` from their module registration
 - Rely on `ValidationModule` to catch configuration errors
 
-The `getSelectedRows()` API returns an empty array without any warning, making it difficult to debug why row selection isn't working.
+Row selection silently fails to work on client-side grids, making it difficult to debug the missing module.
 
 ---
 
