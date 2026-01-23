@@ -1,5 +1,14 @@
 # AG Grid Validation Bug: ServerSideRowModelModule suppresses RowSelectionModule error
 
+## Quick Start
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173 in your browser.
+
 ## Bug Summary
 
 When `ServerSideRowModelModule` is registered, the `ValidationModule` fails to report error #200 for missing `RowSelectionModule`, even when:
