@@ -17,7 +17,7 @@ import { AgGridReact } from 'ag-grid-react';
 ModuleRegistry.registerModules([
   ClientSideRowModelModule,
   ValidationModule,
-  //ServerSideRowModelModule, // <-- Comment this out to see the validation error
+  ServerSideRowModelModule, // <-- Comment this out to see the validation error
   // RowSelectionModule,    // <-- Intentionally NOT registered
 ]);
 
